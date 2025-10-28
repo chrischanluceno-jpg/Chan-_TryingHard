@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nandito Ako - Glowing Typewriter</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #00ffc8;
+            font-family: "Courier New", monospace;
+            font-size: 1.4rem;
+            white-space: pre-line;
+            padding: 40px;
+            overflow: hidden;
+        }
+
+        #lyrics {
+            text-shadow: 0 0 10px #00ffc8, 0 0 20px #00ffc8;
+            opacity: 0;
+            animation: fadeIn 2s ease forwards;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 1.2em;
+            background-color: #00ffc8;
+            animation: blink 0.7s infinite;
+            vertical-align: bottom;
+        }
+
+        @keyframes blink {
+
+            0%,
+            50% {
+                opacity: 1;
+            }
+
+            51%,
+            100% {
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes glow {
+            0% {
+                text-shadow: 0 0 10px #00ffc8, 0 0 20px #00ffc8;
+            }
+
+            50% {
+                text-shadow: 0 0 20px #00ffc8, 0 0 40px #00ffcc;
+            }
+
+            100% {
+                text-shadow: 0 0 10px #00ffc8, 0 0 20px #00ffc8;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <pre id="lyrics"></pre><span class="cursor"></span>
+
+    <script>
+        const songLyrics = `
+
+Chorus:
+Nandito ako umiibig sa'yo
+Kahit na nagdurugo ang puso
+Kung sakaling iwanan ka niya
+'Wag kang mag-alala
+May nagmamahal sa'yo
+Nandito ako
+
+Nandito ako umiibig sa'yo
+Kahit na nagdurugo ang puso
+Kung sakaling iwanan ka niya
+'Wag kang mag-alala
+May nagmamahal sa'yo
+Nandito ako
+
+(💚  💚)
+`;
+
+        let index = 0;
+        const speed = 60; // typing speed in ms
+        const lyrics = document.getElementById("lyrics");
+
+        function typeLyrics() {
+            if (index < songLyrics.length) {
+                lyrics.textContent += songLyrics.charAt(index);
+                index++;
+                lyrics.style.animation = "fadeIn 2s ease forwards, glow 2s infinite alternate";
+                setTimeout(typeLyrics, speed);
+            }
+        }
+
+        window.onload = typeLyrics;
+    </script>
+</body>
+
+</html>
